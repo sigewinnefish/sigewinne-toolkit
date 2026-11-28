@@ -57,6 +57,7 @@ message AppSettings
     bool            CrashDump                         =  10;
     string          Lang                              =  11;
     int32           AppThemeIndex                     =  12;
+    bool            CustomBackground                  =  13;
 }
 
 

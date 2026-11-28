@@ -18,6 +18,18 @@
 
     <Grid>
         <essential:WindowCaptionButtonThemeWorkaround Window="{x:Bind}" />
+
+        <Image
+            x:Name="BackgroundImage"
+            IsHitTestVisible="False"
+            Opacity="0.5"
+            Source="/Assets/sigewinne2.jpg"
+            Stretch="UniformToFill"
+            Visibility="Visible" />
+        <Rectangle
+            x:Name="BackgroundOverlay"
+            Fill="#FF000000"
+            IsHitTestVisible="False" />
         <local:MainView x:Name="MainView" />
         <Image
             Height="24"

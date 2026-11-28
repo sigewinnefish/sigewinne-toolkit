@@ -9,30 +9,72 @@
     xmlns:local="using:App6"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
+    <Page.Resources>
+        <!--  These styles can be referenced to create a consistent SettingsPage layout  -->
+        <!--  Reference SettingsExpander Page in Windows Community Toolkit Gallery for the full sample  -->
+
+        <!--  Spacing between cards  -->
+        <x:Double x:Key="SettingsCardSpacing">4</x:Double>
+
+        <!--  Style (inc. the correct spacing) of a section header  -->
+        <Style
+            x:Key="SettingsSectionHeaderTextBlockStyle"
+            BasedOn="{StaticResource BodyStrongTextBlockStyle}"
+            TargetType="TextBlock">
+            <Style.Setters>
+                <Setter Property="Margin" Value="0,10,0,6" />
+            </Style.Setters>
+        </Style>
+    </Page.Resources>
 
     <Border>
         <ScrollViewer>
             <StackPanel Margin="50,20,50,0" Spacing="3">
 
-                <essential:SettingsCard x:Uid="ViewPageSettingsStealthMode">
-                    <ToggleSwitch
-                        MinWidth="10"
-                        IsOn="{x:Bind ViewModel.StealthMode, Mode=TwoWay}"
-                        Style="{ThemeResource RightAlignedCompactToggleSwitchStyle}" />
+                <!--  Appearance  -->
+                <TextBlock x:Uid="ViewPageSettingsAppearance" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
+                <essential:SettingsCard x:Uid="ViewPageSettingsAppTheme">
+                    <ComboBox
+                        Width="150"
+                        essential:ComboBoxHelper.AcrylicWorkaround="True"
+                        ItemsSource="{x:Bind ViewModel.AppThemes}"
+                        SelectedIndex="{x:Bind ViewModel.AppThemeIndex, Mode=TwoWay}"
+                        SelectionChanged="AppTheme_SelectionChanged" />
                     <essential:SettingsCard.HeaderIcon>
-                        <FontIcon Glyph="&#xED1A;" />
+                        <FontIcon Glyph="&#xE790;" />
                     </essential:SettingsCard.HeaderIcon>
                 </essential:SettingsCard>
 
-                <essential:SettingsCard x:Uid="ViewPageSettingsRestrictedTokens">
+
+                <essential:SettingsExpander x:Uid="ViewPageSettingsCustomBackground" IsExpanded="{x:Bind CustomBackgroundToggle.IsOn, Mode=OneWay}">
                     <ToggleSwitch
+                        x:Name="CustomBackgroundToggle"
                         MinWidth="10"
-                        IsOn="{x:Bind ViewModel.RestrictedTokens, Mode=TwoWay}"
+                        IsOn="{x:Bind ViewModel.CustomBackground, Mode=TwoWay}"
                         Style="{ThemeResource RightAlignedCompactToggleSwitchStyle}" />
-                    <essential:SettingsCard.HeaderIcon>
-                        <FontIcon Glyph="&#xF0EF;" />
-                    </essential:SettingsCard.HeaderIcon>
-                </essential:SettingsCard>
+                    <essential:SettingsExpander.HeaderIcon>
+                        <FontIcon Glyph="&#xE8B9;" />
+                    </essential:SettingsExpander.HeaderIcon>
+
+                    <essential:SettingsExpander.Items>
+                        <essential:SettingsCard x:Uid="ViewPageSettingsBackgroundOverlay">
+                            <StackPanel Orientation="Horizontal" Spacing="20">
+                                <Slider
+                                    x:Name="BackgroundOverlaySlider"
+                                    Width="200"
+                                    Maximum="100"
+                                    Minimum="0"
+                                    Value="{x:Bind ViewModel.OverlayOpacity, Mode=TwoWay}" />
+                                <TextBlock
+                                    Width="20"
+                                    VerticalAlignment="Center"
+                                    Text="{x:Bind BackgroundOverlaySlider.Value, Mode=OneWay}" />
+                            </StackPanel>
+
+
+                        </essential:SettingsCard>
+                    </essential:SettingsExpander.Items>
+                </essential:SettingsExpander>
 
                 <essential:SettingsCard x:Uid="ViewPageSettingsLanguageOverride">
 
@@ -56,6 +98,87 @@
                         <FontIcon Glyph="&#xF2B7;" />
                     </essential:SettingsCard.HeaderIcon>
                 </essential:SettingsCard>
+
+                <!--  Behavior  -->
+                <TextBlock x:Uid="ViewPageSettingsBehavior" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
+                <essential:SettingsCard x:Uid="ViewPageSettingsCloseButtonBehavior">
+                    <ComboBox
+                        Width="150"
+                        essential:ComboBoxHelper.AcrylicWorkaround="True"
+                        ItemsSource="{x:Bind ViewModel.CloseBehaviors}"
+                        SelectedIndex="{x:Bind ViewModel.CloseBehaviorIndex, Mode=TwoWay}" />
+                    <essential:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xE711;" />
+                    </essential:SettingsCard.HeaderIcon>
+                </essential:SettingsCard>
+
+                <essential:SettingsCard x:Uid="ViewPageSettingsStealthMode">
+                    <ToggleSwitch
+                        MinWidth="10"
+                        IsOn="{x:Bind ViewModel.StealthMode, Mode=TwoWay}"
+                        Style="{ThemeResource RightAlignedCompactToggleSwitchStyle}" />
+                    <essential:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xED1A;" />
+                    </essential:SettingsCard.HeaderIcon>
+                </essential:SettingsCard>
+
+                <essential:SettingsCard x:Uid="ViewPageSettingsRestrictedTokens">
+                    <ToggleSwitch
+                        MinWidth="10"
+                        IsOn="{x:Bind ViewModel.RestrictedTokens, Mode=TwoWay}"
+                        Style="{ThemeResource RightAlignedCompactToggleSwitchStyle}" />
+                    <essential:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xF0EF;" />
+                    </essential:SettingsCard.HeaderIcon>
+                </essential:SettingsCard>
+
+                <essential:SettingsCard x:Uid="ViewPageSettingsCrashDump">
+                    <ToggleSwitch
+                        MinWidth="10"
+                        IsOn="{x:Bind ViewModel.CrashDump, Mode=TwoWay}"
+                        Style="{ThemeResource RightAlignedCompactToggleSwitchStyle}" />
+                    <essential:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xEBE8;" />
+                    </essential:SettingsCard.HeaderIcon>
+                </essential:SettingsCard>
+
+                <!--  Game  -->
+                <TextBlock x:Uid="ViewPageSettingsGame" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
+
+                <essential:SettingsExpander x:Uid="ViewPageSettingsGamePath" IsExpanded="True">
+
+                    <essential:SettingsExpander.HeaderIcon>
+                        <FontIcon Glyph="&#xE7C3;" />
+                    </essential:SettingsExpander.HeaderIcon>
+
+                    <essential:SettingsExpander.Items>
+
+                        <essential:SettingsCard
+                            x:Uid="ViewPageSettingsSelectGamePath"
+                            Click="SelectGamePath_Click"
+                            IsClickEnabled="True">
+                            <Button
+                                x:Uid="ViewPageSettingsGamePathAutoDetect"
+                                Click="GamePathAutoDetect_Click"
+                                Style="{StaticResource AccentButtonStyle}" />
+                        </essential:SettingsCard>
+
+                        <essential:SettingsCard ContentAlignment="Left">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock x:Uid="ViewPageSettingsGamePathTextBlock" VerticalAlignment="Center" />
+                                <TextBox
+                                    x:Name="GamePathText"
+                                    x:Uid="ViewPageSettingsGamePathTextBox"
+                                    MinWidth="600"
+                                    Margin="20,0,0,0"
+                                    Text="{x:Bind ViewModel.GamePath, Mode=TwoWay}" />
+                            </StackPanel>
+
+                        </essential:SettingsCard>
+
+                    </essential:SettingsExpander.Items>
+
+                </essential:SettingsExpander>
 
                 <essential:SettingsExpander x:Uid="ViewPageSettingsIslandRestrictionsOverride" IsExpanded="{x:Bind IslandRestrictionsOverrideToggle.IsOn, Mode=OneWay}">
                     <ToggleSwitch
@@ -93,74 +216,6 @@
 
                     </essential:SettingsExpander.Items>
                 </essential:SettingsExpander>
-
-
-                <essential:SettingsExpander x:Uid="ViewPageSettingsGamePath" IsExpanded="True">
-
-                    <essential:SettingsExpander.HeaderIcon>
-                        <FontIcon Glyph="&#xE7C3;" />
-                    </essential:SettingsExpander.HeaderIcon>
-
-                    <essential:SettingsExpander.Items>
-
-                        <essential:SettingsCard
-                            x:Uid="ViewPageSettingsSelectGamePath"
-                            Click="SelectGamePath_Click"
-                            IsClickEnabled="True">
-                            <Button
-                                x:Uid="ViewPageSettingsGamePathAutoDetect"
-                                Click="GamePathAutoDetect_Click"
-                                Style="{StaticResource AccentButtonStyle}" />
-                        </essential:SettingsCard>
-
-                        <essential:SettingsCard ContentAlignment="Left">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock x:Uid="ViewPageSettingsGamePathTextBlock" VerticalAlignment="Center" />
-                                <TextBox
-                                    x:Name="GamePathText"
-                                    x:Uid="ViewPageSettingsGamePathTextBox"
-                                    MinWidth="600"
-                                    Margin="20,0,0,0"
-                                    Text="{x:Bind ViewModel.GamePath, Mode=TwoWay}" />
-                            </StackPanel>
-
-                        </essential:SettingsCard>
-
-                    </essential:SettingsExpander.Items>
-                </essential:SettingsExpander>
-
-                <essential:SettingsCard x:Uid="ViewPageSettingsCloseButtonBehavior">
-                    <ComboBox
-                        Width="150"
-                        essential:ComboBoxHelper.AcrylicWorkaround="True"
-                        ItemsSource="{x:Bind ViewModel.CloseBehaviors}"
-                        SelectedIndex="{x:Bind ViewModel.CloseBehaviorIndex, Mode=TwoWay}" />
-                    <essential:SettingsCard.HeaderIcon>
-                        <FontIcon Glyph="&#xE711;" />
-                    </essential:SettingsCard.HeaderIcon>
-                </essential:SettingsCard>
-
-                <essential:SettingsCard x:Uid="ViewPageSettingsCrashDump">
-                    <ToggleSwitch
-                        MinWidth="10"
-                        IsOn="{x:Bind ViewModel.CrashDump, Mode=TwoWay}"
-                        Style="{ThemeResource RightAlignedCompactToggleSwitchStyle}" />
-                    <essential:SettingsCard.HeaderIcon>
-                        <FontIcon Glyph="&#xEBE8;" />
-                    </essential:SettingsCard.HeaderIcon>
-                </essential:SettingsCard>
-
-                <essential:SettingsCard x:Uid="ViewPageSettingsAppTheme">
-                    <ComboBox
-                        Width="150"
-                        essential:ComboBoxHelper.AcrylicWorkaround="True"
-                        ItemsSource="{x:Bind ViewModel.AppThemes}"
-                        SelectedIndex="{x:Bind ViewModel.AppThemeIndex, Mode=TwoWay}"
-                        SelectionChanged="AppTheme_SelectionChanged" />
-                    <essential:SettingsCard.HeaderIcon>
-                        <FontIcon Glyph="&#xE790;" />
-                    </essential:SettingsCard.HeaderIcon>
-                </essential:SettingsCard>
 
             </StackPanel>
 

@@ -4,6 +4,7 @@ namespace App6
 	runtimeclass SettingsViewModel : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
 	{
 		SettingsViewModel();
+	    Boolean CustomBackground;
 		Boolean StealthMode;
 		Boolean RestrictedTokens;
 		Boolean LangOverride;
@@ -17,6 +18,7 @@ namespace App6
 		Windows.Foundation.Collections.IObservableVector<String> AppThemes{ get; };
 		Boolean CrashDump;
 		Int32   AppThemeIndex;
+		Int32   OverlayOpacity;
 	}
 
 }

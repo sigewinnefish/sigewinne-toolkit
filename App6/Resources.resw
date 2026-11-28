@@ -229,6 +229,9 @@ If the toolkit is already running, relaunching it will trigger the game launch.<
   <data name="ViewPageSettingsGamePath.Header" xml:space="preserve">
     <value>Game Path</value>
   </data>
+  <data name="ViewPageSettingsCustomBackground.Header" xml:space="preserve">
+    <value>Custom Background</value>
+  </data>
   <data name="ViewPageSettingsFrameRateLimitOverride.Header" xml:space="preserve">
     <value>Frame Rate Limit Override</value>
   </data>
@@ -244,6 +247,9 @@ Enable "Frame Rate Limit Override" to change this restriction.</value>
   </data>
   <data name="ViewPageSettingsGamePath.Description" xml:space="preserve">
     <value>When setting the game path, please select the game program (Yuanshen.exe or GenshinImpact.exe) instead of the game launcher (launcher.exe)</value>
+  </data>
+  <data name="ViewPageSettingsCustomBackground.Description" xml:space="preserve">
+    <value>Apply custom background</value>
   </data>
   <data name="ViewPageSettingsRestrictedTokens.Header" xml:space="preserve">
     <value>Restricted Tokens</value>
@@ -416,7 +422,22 @@ dump has been generated at %temp%/toolkit.dmp</value>
   <data name="ViewPageSettingsAppTheme.Header" xml:space="preserve">
     <value>Theme</value>
   </data>
+  <data name="ViewPageSettingsBackgroundOverlay.Header" xml:space="preserve">
+    <value>Background Overlay Multiplier</value>
+  </data>
   <data name="ViewPageSettingsAppTheme.Description" xml:space="preserve">
     <value>Change window theme</value>
+  </data>
+  <data name="ViewPageSettingsBackgroundOverlay.Description" xml:space="preserve">
+    <value>Background Overlay Multiplier</value>
+  </data>
+  <data name="ViewPageSettingsAppearance.Text" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="ViewPageSettingsBehavior.Text" xml:space="preserve">
+    <value>Behavior</value>
+  </data>
+  <data name="ViewPageSettingsGame.Text" xml:space="preserve">
+    <value>Game</value>
   </data>
 </root>
