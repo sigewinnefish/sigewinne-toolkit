@@ -229,6 +229,9 @@
   <data name="ViewPageSettingsGamePath.Header" xml:space="preserve">
     <value>게임 경로</value>
   </data>
+  <data name="ViewPageSettingsCustomBackground.Header" xml:space="preserve">
+    <value>Custom Background</value>
+  </data>
   <data name="ViewPageSettingsFrameRateLimitOverride.Header" xml:space="preserve">
     <value>프레임 레이트 제한 재정의</value>
   </data>
@@ -245,6 +248,9 @@
   <data name="ViewPageSettingsGamePath.Description" xml:space="preserve">
     <value>게임 경로를 설정할 때 게임 런처(launcher.exe)가 아닌 게임 프로그램(Yuanshen.exe 또는 GenshinImpact.exe)을 선택하세요</value>
   </data>
+  <data name="ViewPageSettingsCustomBackground.Description" xml:space="preserve">
+    <value>Apply custom background</value>
+  </data>
   <data name="ViewPageSettingsRestrictedTokens.Header" xml:space="preserve">
     <value>제한된 토큰</value>
   </data>
@@ -253,6 +259,15 @@
   </data>
   <data name="ViewPageSettingsCloseButtonBehaviorExit" xml:space="preserve">
     <value>툴킷 종료</value>
+  </data>
+  <data name="ViewPageSettingsAppThemeCoreWindowThemeDark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="ViewPageSettingsAppThemeCoreWindowThemeSystem" xml:space="preserve">
+    <value>Follow System</value>
+  </data>
+  <data name="ViewPageSettingsAppThemeCoreWindowThemeLight" xml:space="preserve">
+    <value>Light</value>
   </data>
   <data name="ViewPageSettingsCloseButtonBehaviorCloseWindow" xml:space="preserve">
     <value>창 닫기</value>
@@ -313,7 +328,7 @@ LanguageOverride가 재설정되었습니다</value>
     <value>오류</value>
   </data>
   <data name="MBFatalError" xml:space="preserve">
-    <value>Fatal Error</value>
+    <value>치명적 오류</value>
   </data>
   <data name="MBInfo" xml:space="preserve">
     <value>정보</value>
@@ -402,6 +417,27 @@ LanguageOverride가 재설정되었습니다</value>
     <comment>THIS SHOULD NOT BE TRANSLATED</comment>
   </data>
   <data name="MBMainWindowCreateFatalError" xml:space="preserve">
-    <value>Failed to create the main window. The application will now close</value>
+    <value>메인 창을 생성하지 못했습니다. 애플리케이션이 종료됩니다</value>
+  </data>
+  <data name="ViewPageSettingsAppTheme.Header" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="ViewPageSettingsBackgroundOverlay.Header" xml:space="preserve">
+    <value>Background Overlay Multiplier</value>
+  </data>
+  <data name="ViewPageSettingsAppTheme.Description" xml:space="preserve">
+    <value>Change window theme</value>
+  </data>
+  <data name="ViewPageSettingsBackgroundOverlay.Description" xml:space="preserve">
+    <value>Background Overlay Multiplier</value>
+  </data>
+  <data name="ViewPageSettingsAppearance.Text" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="ViewPageSettingsBehavior.Text" xml:space="preserve">
+    <value>Behavior</value>
+  </data>
+  <data name="ViewPageSettingsGame.Text" xml:space="preserve">
+    <value>Game</value>
   </data>
 </root>
