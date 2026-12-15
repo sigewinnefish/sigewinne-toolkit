@@ -40,6 +40,11 @@ namespace winrt::App6::implementation
         void SetPlacementRestorationBehavior(PlacementRestorationBehavior behavior);
         void SaveCurrentPlacement();
 
+        //SettingsViewModel m_settingsViewModel{ nullptr };
+        winrt::event_token m_propertyChangedToken{};
+        void Settings_PropertyChanged(
+            winrt::Windows::Foundation::IInspectable const& sender,
+            winrt::Microsoft::UI::Xaml::Data::PropertyChangedEventArgs const& args);
     };
 
 

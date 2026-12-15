@@ -13,8 +13,9 @@ using namespace Service;
 
 namespace winrt::App6::implementation
 {
-	SettingsViewModel::SettingsViewModel()
+	SettingsViewModel::SettingsViewModel() : INIT_NOTIFYING_PROPERTY(OverlayOpacity, 100)
 	{
+
 		CloseBehaviors.Append(ResourceGetString(L"ViewPageSettingsCloseButtonBehaviorExit"));
 		CloseBehaviors.Append(ResourceGetString(L"ViewPageSettingsCloseButtonBehaviorCloseWindow"));
 

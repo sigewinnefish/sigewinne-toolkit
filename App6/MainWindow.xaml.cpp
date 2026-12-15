@@ -67,7 +67,13 @@ namespace winrt::App6::implementation
 		com_IAppWindowExperimental->SaveCurrentPlacement();
 	}
 
-	void MainWindow::InitWindow()
+    void MainWindow::Settings_PropertyChanged(winrt::Windows::Foundation::IInspectable const& sender,
+        winrt::Microsoft::UI::Xaml::Data::PropertyChangedEventArgs const& args)
+    {
+
+    }
+
+    void MainWindow::InitWindow()
 	{
 		// TitleBar
 
