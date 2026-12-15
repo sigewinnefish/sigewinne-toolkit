@@ -402,7 +402,7 @@ dump has been generated at %temp%/toolkit.dmp</value>
     <comment>THIS SHOULD NOT BE TRANSLATED</comment>
   </data>
   <data name="AppVersion" xml:space="preserve">
-    <value>7.2b0</value>
+    <value>7.3b0</value>
     <comment>THIS SHOULD NOT BE TRANSLATED</comment>
   </data>
   <data name="AppName" xml:space="preserve">
